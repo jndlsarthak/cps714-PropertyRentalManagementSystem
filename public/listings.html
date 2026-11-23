@@ -63,16 +63,16 @@
       document.getElementById('cityList').innerHTML = cities.map((c) => `<option value="${esc(c)}">`).join('');
       document.getElementById('count').textContent = `${listings.length} listing${listings.length === 1 ? '' : 's'} found`;
       document.getElementById('grid').innerHTML = listings.length ? listings.map((l) => `
-        <div class="listing-card">
+        <a class="listing-card" href="listing.html?id=${l.id}">
           ${photo(l.image_url, l.address)}
           <div class="body">
             <div class="price">${money(l.rent)} <small>/ month</small></div>
             <div class="addr">${esc(l.address)}, Unit ${esc(l.unit_number)}</div>
-            <div class="muted small">${esc(l.city)} · ${esc(l.type)} · ${l.bedrooms ? l.bedrooms + ' bed' + (l.bedrooms > 1 ? 's' : '') : 'Studio'}</div>
+            <div class="loc">${esc(l.city)} · ${esc(l.type)} · ${l.bedrooms ? l.bedrooms + ' bed' + (l.bedrooms > 1 ? 's' : '') : 'Studio'}</div>
             <div class="desc">${esc(l.description)}</div>
-            <a class="btn block" href="listing.html?id=${l.id}">View &amp; apply</a>
+            <span class="btn secondary block">View &amp; apply</span>
           </div>
-        </div>`).join('') : '<div class="card empty" style="grid-column:1/-1">No listings match your filters. Try widening your search.</div>';
+        </a>`).join('') : `<div style="grid-column:1/-1">${emptyCard('No listings match your filters. Try widening your search.')}</div>`;
     } catch (err) { showAlert('alert', err.message); }
   }
 

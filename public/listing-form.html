@@ -21,6 +21,10 @@
     <!-- Task 12: Create Listing form; Task 25: same form pre-filled for editing -->
     <div class="detail-grid">
       <div class="card">
+      <div class="form-card-head">
+        <span class="chip-icon" data-icon="tag"></span>
+        <div><h2 style="margin:0">Listing details</h2><div class="muted small">Rent, size, description and a photo.</div></div>
+      </div>
         <div id="alert"></div>
         <form id="listingForm" novalidate>
           <div class="field">
@@ -110,7 +114,7 @@
     if (!data.rent || Number(data.rent) <= 0) errors.rent = 'Enter a rent greater than 0.';
     if (data.bedrooms === '' || !Number.isInteger(Number(data.bedrooms)) || Number(data.bedrooms) < 0) errors.bedrooms = 'Enter a whole number (0 for a studio).';
     if (!data.description) errors.description = 'Description is required.';
-    if (data.image_url && !/^https?:\/\//i.test(data.image_url)) errors.image_url = 'The URL must start with http:// or https://';
+    if (data.image_url && !/^(https?:\/\/|\/img\/)/i.test(data.image_url)) errors.image_url = 'The URL must start with http://, https:// or /img/';
     if (!setErrors(form, errors)) return;
 
     await withBusy(document.getElementById('saveBtn'), async () => {

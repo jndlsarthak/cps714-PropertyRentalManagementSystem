@@ -240,7 +240,7 @@ route('GET', '/api/dashboard', 'any', ({ user }) => {
     ];
     if (user.role === 'contractor') {
       const r = get('SELECT ROUND(AVG(rating), 1) AS avg, COUNT(*) AS n FROM reviews WHERE contractor_id = ?', id);
-      stats.push({ label: 'Average rating', value: r.n ? `${r.avg} ★ (${r.n})` : 'No ratings yet' });
+      stats.push({ label: 'Average rating', value: r.n ? `${r.avg} / 5 (${r.n})` : 'No ratings yet' });
     }
   }
   return { stats };
@@ -417,7 +417,7 @@ function managedListing(id, user) {
 
 function listingFields(body) {
   const imageUrl = text(body.image_url, 'Image URL', { required: false, max: 500 });
-  if (imageUrl && !/^https?:\/\//i.test(imageUrl)) fail(400, 'Image URL must start with http:// or https://');
+  if (imageUrl && !/^(https?:\/\/|\/img\/)/i.test(imageUrl)) fail(400, 'Image URL must start with http://, https:// or /img/');
   return {
     rent: number(body.rent, 'Monthly rent', { min: 1, max: 100000 }),
     bedrooms: number(body.bedrooms, 'Bedrooms', { min: 0, max: 20, integer: true }),
@@ -852,7 +852,7 @@ route('POST', '/api/messages', ['tenant', ...MGR], ({ user, body }) => {
 //  HTTP plumbing: API dispatch + static files + page protection (Task 8)
 // =====================================================================
 // Which roles may open which page. Pages not listed (except public ones) just need a login.
-const PUBLIC_PAGES = ['index.html', 'erd.html'];
+const PUBLIC_PAGES = ['index.html'];
 const PAGE_ROLES = {
   'admin-create-user.html': ['admin'],
   'admin-users.html': ['admin'],

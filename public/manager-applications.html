@@ -52,7 +52,7 @@
         <td><strong>${esc(a.tenant_name)}</strong><div class="muted small">${esc(a.tenant_email)}</div>
             <a class="small" href="messages.html?with=${a.tenant_id}">Message</a></td>
         <td>${esc(a.address)}<div class="muted small">Unit ${esc(a.unit_number)} · ${money(a.rent)}/mo</div></td>
-        <td class="num">${money(a.income)}<div class="small ${ratio >= 3 ? 'muted' : ''}" style="${ratio < 3 ? 'color:var(--warning)' : ''}">${ratio.toFixed(1)}× rent</div></td>
+        <td class="num">${money(a.income)}<div class="small ${ratio >= 3 ? 'muted' : ''}" style="${ratio < 3 ? 'color:var(--warning)' : ''}">${ratio.toFixed(1)}x rent</div></td>
         <td>${esc(a.employer)}</td>
         <td>${fmtDate(a.move_in_date)}</td>
         <td style="max-width:240px" class="small">${esc(a.message || '—')}</td>

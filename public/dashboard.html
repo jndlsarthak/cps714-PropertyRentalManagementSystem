@@ -17,6 +17,7 @@
         <h1 class="page-title" id="welcome">Welcome</h1>
         <p class="subtitle" id="roleLine"></p>
       </div>
+      <div class="muted small" id="today"></div>
     </div>
     <div id="alert"></div>
     <div class="stats" id="stats"></div>
@@ -52,12 +53,16 @@
 
   (async () => {
     const me = await initPage();
-    document.getElementById('welcome').textContent = `Welcome, ${me.name}`;
-    document.getElementById('roleLine').textContent = `You are logged in as ${ROLE_LABELS[me.role]}.`;
+    document.getElementById('welcome').textContent = `Welcome back, ${me.name.split(' ')[0]}`;
+    document.getElementById('roleLine').textContent = ROLE_TAGLINE[me.role];
+    document.getElementById('today').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
     document.getElementById('tiles').innerHTML = visibleMenu(me)
       .filter((m) => m.href && m.href !== 'dashboard.html')
-      .map((m) => `<a class="tile" href="${m.href}"><strong>${esc(m.label)}</strong><span>${esc(DESCRIPTIONS[m.href] || '')}</span></a>`)
+      .map((m) => `<a class="tile" href="${m.href}">
+          <span class="chip-icon">${icon(m.icon)}</span>
+          <span><strong>${esc(m.label)}</strong><span class="desc">${esc(DESCRIPTIONS[m.href] || '')}</span></span>
+        </a>`)
       .join('');
 
     try {

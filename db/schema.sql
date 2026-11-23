@@ -3,7 +3,6 @@
 --  Task 1: Users, Properties, Units, Listings, Applications, Leases,
 --          Maintenance Requests, Quotes, Payments, Messages, Reviews
 --  (+ Sessions, used to keep users logged in)
---  See public/erd.html for the Entity Relationship Diagram.
 -- =====================================================================
 
 -- Every person who can log in. The role decides which dashboard they see.

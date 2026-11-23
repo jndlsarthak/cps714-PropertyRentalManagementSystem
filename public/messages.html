@@ -43,9 +43,9 @@
   function renderContacts() {
     document.getElementById('contacts').innerHTML = contacts.length ? contacts.map((c) => `
       <button class="contact ${c.id === activeId ? 'active' : ''}" data-id="${c.id}">
-        <div class="row"><strong>${esc(c.name)}</strong>${c.unread ? `<span class="badge red">${c.unread}</span>` : ''}</div>
-        <div class="muted small">${esc(ROLE_LABELS[c.role])}</div>
-        <div class="preview">${esc(c.last_body || 'No messages yet')}</div>
+        <span class="row"><strong>${esc(c.name)}</strong>${c.unread ? `<span class="badge red">${c.unread} new</span>` : ''}</span>
+        <span class="muted small" style="display:block">${esc(ROLE_LABELS[c.role])}</span>
+        <span class="preview" style="display:block">${esc(c.last_body || 'No messages yet')}</span>
       </button>`).join('')
       : `<div class="empty small">${me.role === 'tenant'
           ? 'No contacts yet. You can message the manager of a property you rent or have applied to.'
@@ -62,7 +62,7 @@
     const { contact, messages } = await api('GET', `/api/messages/${id}`);
     if (activeId !== id) lastCount = -1;
     activeId = id;
-    document.getElementById('convHead').innerHTML = `<strong>${esc(contact.name)}</strong> <span class="muted small">· ${esc(ROLE_LABELS[contact.role])}</span>`;
+    document.getElementById('convHead').innerHTML = `<strong>${esc(contact.name)}</strong> <span class="muted small">${esc(ROLE_LABELS[contact.role])}</span>`;
     composer.hidden = false;
     if (messages.length !== lastCount) {
       thread.innerHTML = messages.length ? messages.map((m) => `

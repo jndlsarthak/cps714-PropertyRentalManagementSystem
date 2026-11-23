@@ -33,7 +33,7 @@
   // Task 56: contractors' average rating appears in the dropdown
   function workerLabel(w) {
     if (w.role === 'staff') return `${w.name} (Maintenance Staff)`;
-    const rating = w.review_count ? `★ ${w.avg_rating} (${w.review_count} review${w.review_count > 1 ? 's' : ''})` : 'no ratings yet';
+    const rating = w.review_count ? `rated ${w.avg_rating} / 5 (${w.review_count} review${w.review_count > 1 ? 's' : ''})` : 'no ratings yet';
     return `${w.name} (Contractor) · ${rating}`;
   }
 
@@ -73,11 +73,11 @@
           <label>Rating</label>
           <select name="rating">
             <option value="">Choose…</option>
-            <option value="5">★★★★★ 5 - Excellent</option>
-            <option value="4">★★★★ 4 - Good</option>
-            <option value="3">★★★ 3 - Okay</option>
-            <option value="2">★★ 2 - Poor</option>
-            <option value="1">★ 1 - Very poor</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Okay</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very poor</option>
           </select>
         </div>
         <div class="field">
@@ -96,7 +96,7 @@
     }).join('');
 
     const list = requests.filter((r) => !filter || r.status === filter);
-    document.getElementById('list').innerHTML = list.length ? list.map((r) => `<div class="card">
+    document.getElementById('list').innerHTML = list.length ? list.map((r) => `<div class="card urgent-${r.urgency.toLowerCase()}">
       <div class="card-head">
         <div><h3>${esc(r.title)}</h3></div>
         <div>${badge(r.urgency)} ${badge(r.status)}</div>
@@ -112,7 +112,7 @@
       ${quotesBlock(r)}
       ${assignForm(r)}
       ${ratingBlock(r)}
-    </div>`).join('') : '<div class="card empty">No maintenance requests here.</div>';
+    </div>`).join('') : emptyCard('No maintenance requests here.');
   }
 
   async function load() {

@@ -54,7 +54,7 @@ function seed(db, hashPassword) {
 
   // ---------- Listings ----------
   const L = {};
-  const img = (seedWord) => `https://picsum.photos/seed/${seedWord}/640/400`;
+  const img = (key) => `/img/listings/${key}.jpg`;
   const listings = [
     ['maple1', 'maple1', U.manager, 1850, 2, 'Bright 2-bedroom with a renovated kitchen, in-suite laundry and a balcony overlooking the park.', 'Leased'],
     ['maple2', 'maple2', U.manager, 1650, 1, 'Cozy 1-bedroom near the subway. Hardwood floors, heat and water included.', 'Active'],
@@ -68,7 +68,7 @@ function seed(db, hashPassword) {
   ];
   for (const [key, unitKey, creator, rent, beds, desc, status] of listings) {
     L[key] = insert('INSERT INTO listings (unit_id, created_by, rent, bedrooms, description, image_url, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      units[unitKey], creator, rent, beds, desc, img(`prms-${key}`), status, dateTime(-250));
+      units[unitKey], creator, rent, beds, desc, img(key), status, dateTime(-250));
   }
 
   // ---------- Applications ----------

@@ -47,7 +47,7 @@
         <td><code>${esc(p.reference)}</code></td>
         <td>${esc(p.address)} <span class="muted small">· Unit ${esc(p.unit_number)}</span></td>
         <td>${badge(p.type)}</td>
-        <td>•••• ${esc(p.card_last4)}</td>
+        <td>Ending ${esc(p.card_last4)}</td>
         <td class="num">${money(p.amount)}</td>
         <td>${badge(p.status)}</td>
       </tr>`).join('') : emptyRow(7, 'No payments yet.');

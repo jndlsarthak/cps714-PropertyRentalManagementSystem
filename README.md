@@ -41,4 +41,4 @@ The password for all accounts is `password123`.
 - `db/schema.sql` - database tables
 - `db/seed.js` - sample data
 - `public/` - all the pages, plus `css/` and `js/`
-- `public/erd.html` - database diagram
+- `public/img/` - photos (from Unsplash)

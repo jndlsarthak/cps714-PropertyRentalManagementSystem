@@ -11,7 +11,7 @@
 <div class="shell">
   <nav id="sidebar" class="sidebar"></nav>
   <main class="content">
-    <p style="margin:0 0 14px"><a href="listings.html">← Back to listings</a></p>
+    <a class="back-link" href="listings.html"><span data-icon="arrowLeft"></span> Back to listings</a>
     <div id="alert"></div>
 
     <!-- Task 19: listing detail page with application form -->
@@ -20,7 +20,7 @@
         <div class="detail-photo" id="photo"></div>
         <div class="card">
           <h1 class="page-title" id="address"></h1>
-          <p class="subtitle" id="cityLine"></p>
+          <p class="loc" id="cityLine"></p>
           <div class="facts" id="facts"></div>
           <h3>About this place</h3>
           <p id="description" style="white-space:pre-wrap;margin:0"></p>
@@ -29,8 +29,11 @@
         </div>
       </div>
 
-      <div class="card" id="applyCard">
-        <h2>Apply for this unit</h2>
+      <div class="card sticky" id="applyCard">
+        <div class="form-card-head">
+          <span class="chip-icon" data-icon="file"></span>
+          <div><h2 style="margin:0">Apply for this unit</h2><div class="muted small">The manager usually replies within a few days.</div></div>
+        </div>
         <div id="formAlert"></div>
         <form id="applyForm" novalidate>
           <div class="field">

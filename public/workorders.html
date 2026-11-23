@@ -65,7 +65,7 @@
     }).join('');
 
     const list = orders.filter((o) => !filter || o.status === filter);
-    document.getElementById('list').innerHTML = list.length ? list.map((o) => `<div class="card">
+    document.getElementById('list').innerHTML = list.length ? list.map((o) => `<div class="card urgent-${o.urgency.toLowerCase()}">
       <div class="card-head">
         <h3>${esc(o.title)}</h3>
         <div>${badge(o.urgency)} ${badge(o.status)}</div>
@@ -80,10 +80,10 @@
       <p style="margin:0">${esc(o.description)}</p>
       ${quoteSection(o)}
       ${o.status === 'Assigned' ? `<div class="form-actions" style="margin-top:14px">
-        <button class="btn success" data-complete="${o.id}">✓ Mark as Complete</button></div>` : ''}
+        <button class="btn success" data-complete="${o.id}">Mark as Complete</button></div>` : ''}
       ${o.review_rating ? `<div class="panel"><strong class="small">Manager's rating:</strong> ${stars(o.review_rating)}
         ${o.review_comment ? `<span class="muted small"> · "${esc(o.review_comment)}"</span>` : ''}</div>` : ''}
-    </div>`).join('') : `<div class="card empty">${filter === 'Assigned' ? 'No open work orders. Nice work!' : 'Nothing here yet.'}</div>`;
+    </div>`).join('') : emptyCard(filter === 'Assigned' ? 'No open work orders. Nice work!' : 'Nothing here yet.');
   }
 
   async function load() {
